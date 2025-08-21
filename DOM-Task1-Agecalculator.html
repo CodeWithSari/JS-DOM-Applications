@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Age Calculator</title>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f7fa;
+    }
+    .container {
+      display: flex;
+      height: 100vh;
+    }
+    .left {
+      flex: 1;
+      background: url("https://media.istockphoto.com/id/700590512/vector/stages-of-woman.jpg?s=612x612&w=0&k=20&c=PN50baeOM8P0R-xUUEWY1wiE8VogOj4SS8-fOF2OE58=") no-repeat center center/cover;
+    }
+    .right {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffffff;
+      box-shadow: -5px 0 10px rgba(0,0,0,0.1);
+    }
+    .calculator {
+      width: 80%;
+      max-width: 400px;
+      padding: 20px;
+      border-radius: 12px;
+      background: #e2b1b1;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .calculator h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #3c0c0c;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      width: 100%;
+      margin-top: 15px;
+      padding: 10px;
+      background: #542727;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #b58c4a;
+      color:#3c0c0c
+    }
+    .result {
+      margin-top: 20px;
+      padding: 10px;
+      background: #f2b7b6;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Left Image Section -->
+    <div class="left"></div>
+
+    <!-- Right Age Calculator Section -->
+    <div class="right">
+      <div class="calculator">
+        <h2>Advanced Age Calculator</h2>
+        <label for="name">Enter Your Name:</label>
+        <input type="text" id="name" placeholder="Your name">
+
+        <label for="dob">Select Date of Birth:</label>
+        <input type="date" id="dob">
+
+        <button onclick="calculateAge()">Calculate Age</button>
+
+        <div id="output" class="result"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function calculateAge() {
+      const name = document.getElementById("name").value;
+      const dob = document.getElementById("dob").value;
+      const output = document.getElementById("output");
+
+      if (!name || !dob) {
+        output.innerHTML = "<span style='color:red;'>Please enter both name and date of birth.</span>";
+        return;
+      }
+
+      let dobDate = new Date(dob);
+      let today = new Date();
+
+      let years = today.getFullYear() - dobDate.getFullYear();
+      let months = today.getMonth() - dobDate.getMonth();
+      let days = today.getDate() - dobDate.getDate();
+
+      if (days < 0) {
+        months--;
+        days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+      }
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+
+      // Day of the week
+      const daysOfWeek = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      let birthDay = daysOfWeek[dobDate.getDay()];
+
+      // Next Birthday Calculation
+      let nextBirthday = new Date(today.getFullYear(), dobDate.getMonth(), dobDate.getDate());
+      if (nextBirthday < today) {
+        nextBirthday.setFullYear(today.getFullYear() + 1);
+      }
+
+      let options = { year: 'numeric', month: 'long', day: 'numeric' };
+      let nextBdayStr = nextBirthday.toLocaleDateString("en-US", options);
+
+      // Days left for next birthday
+      let diffTime = nextBirthday - today;
+      let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+      output.innerHTML = `
+        <i class="fa-solid fa-user" style="color:brown"></i> Welcome <b>${name}</b>! <br><br>
+        <i class="fa-solid fa-cake-candles" style="color:orange"></i> You were born on a <b>${birthDay}</b> <br>
+        <i class="fa-solid fa-calendar-days"></i> Your Age: <b>${years}</b> years, <b>${months}</b> months, <b>${days}</b> days <br>
+        
+        <i class="fa-solid fa-hourglass-half" style="color:brown"></i> Days left until next birthday: <b>${diffDays}</b> days
+      `;
+    }
+  </script>
+</body>
+</html>

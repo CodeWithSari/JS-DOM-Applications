@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup with OTP</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f7fa;
+    }
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;   /* Full screen height */
+      width: 100%;
+      background-image: url('https://static.vecteezy.com/system/resources/thumbnails/006/852/817/small_2x/abstract-colorful-gradient-lines-with-blue-and-pink-light-on-purple-background-free-vector.jpg');
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+    
+    .OTPgenerator {
+      width: 100%;
+      max-width: 350px;
+      padding: 30px;
+      border-radius: 12px;
+
+   
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      
+
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+    .OTPgenerator h2 {
+      margin-bottom: 20px;
+      color: #fff;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px auto;
+      display: block;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    button {
+      width: 90%;
+      margin: 15px auto;
+      padding: 12px;
+      background: #57a6eb;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+      display: block;
+    }
+    button:hover {
+      background: #4c1772;
+      color: #f5f0f0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="OTPgenerator">
+      <h2><i class="fa-solid fa-user-plus"></i> Registration</h2>
+    
+      <input type="text" id="name" placeholder="Enter your name">
+      <input type="email" id="email" placeholder="Enter your email">
+      <input type="password" id="password" placeholder="Enter your password">
+
+      <button onclick="generateOTP()">Sign Up</button>
+    </div>
+  </div>
+
+  <script>
+    function generateOTP() {
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      if (!name || !email || !password) {
+        alert("Please enter your name, email, and password.");
+        return;
+      }
+
+      // Generate a random 4-digit OTP
+      let otp = Math.floor(1000 + Math.random() * 9000);
+
+      alert("Hello " + name + "!\nYour OTP is: " + otp);
+    }
+  </script>
+</body>
+</html>
